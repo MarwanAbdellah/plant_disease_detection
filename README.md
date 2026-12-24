@@ -35,7 +35,7 @@
 
 ```mermaid
 graph TD
-    A[Plant Leaf Image] --> B[Preprocess 256x256 RGB]
+    A[Plant Leaf Image] --> B[Preprocess 256x256 RGB, Normalized]
     B --> C[ONNX Runtime Session]
     C --> D[Softmax Probabilities]
     D --> E[Prediction Label + Confidence]
@@ -106,6 +106,22 @@ pip install onnxruntime numpy pandas streamlit gdown importnb
 streamlit run app.py
 ```
 Open your browser at `http://localhost:8051` and upload a plant leaf image to get a prediction.
+
+---
+
+## 📏 Results
+
+Both models were scored on the 17,572 images in the `valid` folder of the New Plant Diseases Dataset.
+
+| Model | Accuracy | Macro F1 |
+|---|---|---|
+| **ResNet18, all layers trained** (first version, July 2025) | **0.992** | **0.992** |
+| ResNet18, only the last layer trained (current notebook) | 0.905 | not measured |
+
+- The first model is no longer in the repo, but it can be restored with `git show ead489c^:plant_disease_model.onnx > plant_disease_model.onnx`.
+- The dataset was enlarged with rotated and flipped copies before it was split, so 65% of the `valid` images have a copy of the same leaf in `train`. On the 6,108 images without one, the first model still gets 0.991 accuracy.
+- The current notebook's score comes from images with random flips and color changes, so it is a little pessimistic.
+- All pictures show a single leaf on a plain background. Expect lower accuracy on photos taken in a field.
 
 ---
 
